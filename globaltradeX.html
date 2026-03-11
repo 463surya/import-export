@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GlobalTradeX — Connecting Global Markets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --navy-mid: #112240;
+  --navy-light: #1a3358;
+  --gold: #c9a84c;
+  --gold-light: #e2c47a;
+  --gold-pale: #f5e9c8;
+  --white: #ffffff;
+  --off-white: #f8f6f1;
+  --text-muted: #8899aa;
+  --border: rgba(201,168,76,0.2);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius:3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 1rem 5%;
+  background: rgba(10,22,40,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight:700;
+  color: var(--gold);
+  letter-spacing:1px;
+}
+.nav-logo span { color: var(--white); }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  color: var(--text-muted); text-decoration:none;
+  font-size:0.82rem; font-weight:500; letter-spacing:0.5px; text-transform:uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--gold); color: var(--navy) !important;
+  padding: 0.5rem 1.3rem; border-radius:2px;
+  font-weight:600 !important; color: var(--navy) !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { width:24px; height:2px; background:var(--gold); display:block; transition:0.3s; }
+
+/* ── HERO ── */
+#home {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #0d2240 100%);
+  display: flex; align-items:center; justify-content:center;
+  position: relative; overflow:hidden; padding: 8rem 5% 4rem;
+  text-align:center;
+}
+.hero-bg-pattern {
+  position:absolute; inset:0; opacity:0.04;
+  background-image: repeating-linear-gradient(0deg,transparent,transparent 40px,var(--gold) 40px,var(--gold) 41px),
+    repeating-linear-gradient(90deg,transparent,transparent 40px,var(--gold) 40px,var(--gold) 41px);
+}
+.hero-orb {
+  position:absolute; border-radius:50%;
+  filter: blur(80px); opacity:0.12;
+}
+.hero-orb-1 { width:600px; height:600px; background:var(--gold); top:-200px; right:-200px; }
+.hero-orb-2 { width:400px; height:400px; background:#1a5276; bottom:-100px; left:-100px; }
+.hero-content { position:relative; z-index:2; max-width:860px; }
+.hero-badge {
+  display:inline-block;
+  border: 1px solid var(--gold);
+  color: var(--gold); font-size:0.75rem; letter-spacing:3px; text-transform:uppercase;
+  padding: 0.4rem 1.2rem; border-radius:2px; margin-bottom:2rem;
+  animation: fadeInDown 0.8s ease;
+}
+.hero-title {
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight:700; line-height:1.1;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.9s ease 0.2s both;
+}
+.hero-title em { color:var(--gold); font-style:normal; }
+.hero-sub {
+  font-size:1.1rem; color:var(--text-muted); line-height:1.8;
+  max-width:600px; margin:0 auto 2.5rem;
+  animation: fadeInUp 0.9s ease 0.4s both;
+}
+.hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; animation: fadeInUp 0.9s ease 0.6s both; }
+.btn-primary {
+  background: var(--gold); color:var(--navy);
+  padding:0.85rem 2.2rem; border-radius:2px;
+  font-weight:600; font-size:0.9rem; text-decoration:none;
+  letter-spacing:0.5px; text-transform:uppercase;
+  transition: all 0.3s; display:inline-block; border:none; cursor:pointer;
+}
+.btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 8px 25px rgba(201,168,76,0.3); }
+.btn-outline {
+  background:transparent; color:var(--white);
+  padding:0.85rem 2.2rem; border-radius:2px;
+  font-weight:500; font-size:0.9rem; text-decoration:none;
+  letter-spacing:0.5px; text-transform:uppercase;
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: all 0.3s; display:inline-block;
+}
+.btn-outline:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
+.hero-stats {
+  display:flex; gap:3rem; justify-content:center; flex-wrap:wrap;
+  margin-top:4rem; padding-top:3rem;
+  border-top: 1px solid var(--border);
+  animation: fadeInUp 1s ease 0.8s both;
+}
+.stat-item { text-align:center; }
+.stat-num { font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:700; color:var(--gold); display:block; }
+.stat-label { font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; }
+
+/* ── SECTION BASE ── */
+section { padding: 6rem 5%; }
+.section-label {
+  font-size:0.72rem; letter-spacing:4px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:0.8rem; display:block;
+}
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight:700; line-height:1.2; margin-bottom:1rem;
+}
+.section-sub { color:var(--text-muted); line-height:1.8; max-width:620px; }
+.section-header { margin-bottom:3.5rem; }
+.section-header.center { text-align:center; }
+.section-header.center .section-sub { margin:0 auto; }
+.gold-line {
+  width:60px; height:2px; background:var(--gold);
+  margin-bottom:1.5rem;
+}
+.gold-line.center { margin:0 auto 1.5rem; }
+
+/* ── ABOUT ── */
+#about { background: var(--navy-mid); }
+.about-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:5rem; align-items:center;
+}
+.about-img-block {
+  position:relative;
+  border-radius:2px; overflow:hidden;
+}
+.about-img-block img {
+  width:100%; height:480px; object-fit:cover;
+  filter: brightness(0.8) saturate(0.9);
+}
+.about-img-overlay {
+  position:absolute; bottom:0; left:0; right:0;
+  background: linear-gradient(transparent, rgba(10,22,40,0.9));
+  padding:2rem;
+}
+.about-img-stat {
+  font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:700;
+  color:var(--gold);
+}
+.about-img-stat span { font-size:1rem; font-family:'DM Sans',sans-serif; color:var(--text-muted); display:block; }
+.about-values { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2.5rem; }
+.value-card {
+  background:rgba(201,168,76,0.06); border:1px solid var(--border);
+  padding:1.2rem; border-radius:2px;
+  transition: all 0.3s;
+}
+.value-card:hover { background:rgba(201,168,76,0.1); border-color:var(--gold); transform:translateY(-3px); }
+.value-icon { font-size:1.5rem; margin-bottom:0.5rem; }
+.value-title { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; color:var(--gold); margin-bottom:0.3rem; }
+.value-desc { font-size:0.82rem; color:var(--text-muted); line-height:1.6; }
+
+/* ── PRODUCTS ── */
+#products { background: var(--navy); }
+.products-grid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr));
+  gap:2rem;
+}
+.product-card {
+  background: var(--navy-mid); border:1px solid var(--border);
+  border-radius:2px; overflow:hidden;
+  transition: all 0.3s; cursor:pointer;
+}
+.product-card:hover { transform:translateY(-5px); border-color:var(--gold); box-shadow:0 20px 40px rgba(0,0,0,0.3); }
+.product-img {
+  height:200px; overflow:hidden; position:relative;
+  background: linear-gradient(135deg, #1a3358, #0d2240);
+  display:flex; align-items:center; justify-content:center;
+  font-size:3.5rem;
+}
+.product-badge {
+  position:absolute; top:1rem; right:1rem;
+  background:var(--gold); color:var(--navy);
+  font-size:0.65rem; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+  padding:0.25rem 0.6rem; border-radius:1px;
+}
+.product-body { padding:1.5rem; }
+.product-name { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; margin-bottom:0.5rem; }
+.product-desc { font-size:0.82rem; color:var(--text-muted); line-height:1.6; margin-bottom:1rem; }
+.product-specs { display:flex; flex-direction:column; gap:0.3rem; }
+.spec-row { display:flex; justify-content:space-between; font-size:0.75rem; border-top:1px solid var(--border); padding-top:0.3rem; }
+.spec-label { color:var(--text-muted); }
+.spec-val { color:var(--gold); font-weight:500; }
+
+/* ── MARKETS ── */
+#markets { background: var(--navy-mid); }
+.world-map-container {
+  background: rgba(17,34,64,0.8); border:1px solid var(--border);
+  border-radius:2px; padding:3rem; margin-top:2rem;
+  position:relative; overflow:hidden; min-height:400px;
+}
+.world-map-svg { width:100%; max-width:900px; margin:0 auto; display:block; }
+.markets-regions {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr));
+  gap:1rem; margin-top:3rem;
+}
+.region-card {
+  background:rgba(201,168,76,0.06); border:1px solid var(--border);
+  border-radius:2px; padding:1.2rem; text-align:center;
+  transition:all 0.3s;
+}
+.region-card:hover { border-color:var(--gold); background:rgba(201,168,76,0.12); transform:translateY(-3px); }
+.region-flag { font-size:2rem; margin-bottom:0.5rem; }
+.region-name { font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:600; color:var(--gold); margin-bottom:0.2rem; }
+.region-count { font-size:0.75rem; color:var(--text-muted); }
+
+/* ── CERTIFICATIONS ── */
+#certifications { background: var(--navy); }
+.cert-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1.5rem; }
+.cert-card {
+  background:var(--navy-mid); border:1px solid var(--border);
+  border-radius:2px; padding:2rem 1.5rem; text-align:center;
+  transition:all 0.3s;
+}
+.cert-card:hover { border-color:var(--gold); transform:translateY(-4px); }
+.cert-icon { font-size:2.5rem; margin-bottom:1rem; }
+.cert-name { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; color:var(--gold); margin-bottom:0.3rem; }
+.cert-desc { font-size:0.75rem; color:var(--text-muted); line-height:1.5; }
+.cert-badge { display:inline-block; background:rgba(201,168,76,0.15); border:1px solid var(--gold); color:var(--gold); font-size:0.65rem; font-weight:700; letter-spacing:1px; padding:0.2rem 0.6rem; border-radius:1px; margin-top:0.8rem; text-transform:uppercase; }
+
+/* ── LOGISTICS ── */
+#logistics { background: var(--navy-mid); }
+.logistics-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-bottom:3rem; }
+.logistics-card {
+  background:var(--navy); border:1px solid var(--border);
+  border-radius:2px; padding:2rem; text-align:center; transition:all 0.3s;
+}
+.logistics-card:hover { border-color:var(--gold); transform:translateY(-4px); }
+.logistics-icon { font-size:3rem; margin-bottom:1rem; }
+.logistics-title { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; color:var(--gold); margin-bottom:0.8rem; }
+.logistics-desc { font-size:0.85rem; color:var(--text-muted); line-height:1.7; }
+.logistics-features { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; }
+.logistics-feat {
+  display:flex; align-items:flex-start; gap:0.8rem;
+  background:rgba(201,168,76,0.06); border:1px solid var(--border);
+  border-radius:2px; padding:1rem;
+}
+.feat-icon { color:var(--gold); font-size:1.2rem; flex-shrink:0; margin-top:2px; }
+.feat-text { font-size:0.82rem; color:var(--text-muted); line-height:1.5; }
+.feat-text strong { color:var(--white); display:block; font-size:0.88rem; margin-bottom:0.2rem; }
+
+/* ── WHY US ── */
+#why { background:var(--navy); }
+.why-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:2rem; }
+.why-card {
+  display:flex; gap:1.2rem; align-items:flex-start;
+  background:var(--navy-mid); border:1px solid var(--border);
+  border-radius:2px; padding:1.8rem; transition:all 0.3s;
+}
+.why-card:hover { border-color:var(--gold); transform:translateX(4px); }
+.why-num {
+  font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:700;
+  color:var(--gold); opacity:0.3; flex-shrink:0; line-height:1;
+}
+.why-content {}
+.why-title { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; margin-bottom:0.5rem; }
+.why-desc { font-size:0.83rem; color:var(--text-muted); line-height:1.6; }
+
+/* ── QUOTE FORM ── */
+#quote { background: var(--navy-mid); }
+.quote-grid { display:grid; grid-template-columns:1fr 1.3fr; gap:5rem; align-items:start; }
+.quote-info { }
+.quote-info p { color:var(--text-muted); line-height:1.8; margin-bottom:1.5rem; font-size:0.9rem; }
+.contact-detail { display:flex; align-items:center; gap:0.8rem; margin-bottom:1rem; }
+.contact-detail .icon { color:var(--gold); font-size:1.1rem; width:30px; flex-shrink:0; }
+.contact-detail span { font-size:0.85rem; color:var(--text-muted); }
+.quote-form {
+  background:var(--navy); border:1px solid var(--border);
+  border-radius:2px; padding:2.5rem;
+}
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.form-group { margin-bottom:1.2rem; }
+.form-group label { display:block; font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--gold); margin-bottom:0.5rem; font-weight:500; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%; background:rgba(255,255,255,0.04);
+  border:1px solid var(--border); border-radius:2px;
+  padding:0.75rem 1rem; color:var(--white); font-family:'DM Sans',sans-serif;
+  font-size:0.88rem; outline:none; transition:border-color 0.3s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color:var(--gold); background:rgba(201,168,76,0.04); }
+.form-group select { appearance:none; cursor:pointer; }
+.form-group select option { background:var(--navy-mid); }
+.form-group textarea { resize:vertical; min-height:120px; }
+.form-submit { width:100%; }
+
+/* ── BLOG ── */
+#blog { background:var(--navy); }
+.blog-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:2rem; }
+.blog-card {
+  background:var(--navy-mid); border:1px solid var(--border);
+  border-radius:2px; overflow:hidden; transition:all 0.3s;
+}
+.blog-card:hover { border-color:var(--gold); transform:translateY(-5px); }
+.blog-img {
+  height:180px; background: linear-gradient(135deg, #1a3358, #0a2040);
+  display:flex; align-items:center; justify-content:center; font-size:3rem;
+  position:relative;
+}
+.blog-cat {
+  position:absolute; top:1rem; left:1rem;
+  background:var(--gold); color:var(--navy);
+  font-size:0.65rem; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+  padding:0.25rem 0.6rem; border-radius:1px;
+}
+.blog-body { padding:1.5rem; }
+.blog-date { font-size:0.73rem; color:var(--text-muted); margin-bottom:0.6rem; letter-spacing:0.5px; }
+.blog-title { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; margin-bottom:0.6rem; line-height:1.4; }
+.blog-excerpt { font-size:0.82rem; color:var(--text-muted); line-height:1.6; margin-bottom:1rem; }
+.blog-link { font-size:0.78rem; color:var(--gold); text-decoration:none; text-transform:uppercase; letter-spacing:1px; font-weight:600; }
+.blog-link:hover { color:var(--gold-light); }
+
+/* ── TESTIMONIALS ── */
+#testimonials { background:var(--navy-mid); }
+.testi-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:2rem; }
+.testi-card {
+  background:var(--navy); border:1px solid var(--border);
+  border-radius:2px; padding:2rem; position:relative; transition:all 0.3s;
+}
+.testi-card:hover { border-color:var(--gold); }
+.testi-quote { font-size:3rem; color:var(--gold); opacity:0.3; line-height:1; margin-bottom:0.5rem; font-family:'Cormorant Garamond',serif; }
+.testi-text { font-size:0.88rem; color:var(--text-muted); line-height:1.8; margin-bottom:1.5rem; font-style:italic; }
+.testi-author { display:flex; align-items:center; gap:0.8rem; }
+.testi-avatar {
+  width:44px; height:44px; border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--navy-light));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:700;
+  color:var(--navy); flex-shrink:0;
+}
+.testi-name { font-weight:600; font-size:0.9rem; }
+.testi-role { font-size:0.75rem; color:var(--gold); }
+.stars { color:var(--gold); font-size:0.9rem; margin-bottom:0.8rem; }
+
+/* ── CONTACT ── */
+#contact { background:var(--navy); }
+.contact-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:5rem; }
+.contact-info-items { margin-top:2rem; display:flex; flex-direction:column; gap:1.5rem; }
+.contact-item {
+  display:flex; gap:1rem; align-items:flex-start;
+  padding:1.2rem; background:var(--navy-mid); border:1px solid var(--border);
+  border-radius:2px; transition:all 0.3s;
+}
+.contact-item:hover { border-color:var(--gold); }
+.contact-item-icon {
+  width:40px; height:40px; background:rgba(201,168,76,0.12);
+  border-radius:2px; display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; flex-shrink:0;
+}
+.contact-item-label { font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.3rem; }
+.contact-item-val { font-size:0.88rem; font-weight:500; }
+.map-placeholder {
+  background: linear-gradient(135deg, var(--navy-mid), #0d2240);
+  border:1px solid var(--border); border-radius:2px;
+  height:300px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-size:3rem; gap:1rem; margin-top:2rem;
+  position:relative; overflow:hidden;
+}
+.map-placeholder::before {
+  content:''; position:absolute; inset:0;
+  background: repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(201,168,76,0.03) 20px,rgba(201,168,76,0.03) 21px);
+}
+.map-placeholder p { font-size:0.85rem; color:var(--text-muted); }
+.contact-form {
+  background:var(--navy-mid); border:1px solid var(--border);
+  border-radius:2px; padding:2.5rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #070f1c;
+  border-top: 1px solid var(--border);
+  padding: 4rem 5% 2rem;
+}
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+.footer-brand { }
+.footer-logo { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700; color:var(--gold); margin-bottom:1rem; }
+.footer-tagline { font-size:0.83rem; color:var(--text-muted); line-height:1.7; margin-bottom:1.5rem; }
+.footer-socials { display:flex; gap:0.8rem; }
+.social-btn {
+  width:36px; height:36px; border:1px solid var(--border);
+  border-radius:2px; display:flex; align-items:center; justify-content:center;
+  font-size:0.85rem; color:var(--text-muted); text-decoration:none;
+  transition:all 0.3s;
+}
+.social-btn:hover { border-color:var(--gold); color:var(--gold); }
+.footer-col h4 { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:600; color:var(--gold); margin-bottom:1rem; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
+.footer-col ul a { font-size:0.82rem; color:var(--text-muted); text-decoration:none; transition:color 0.3s; }
+.footer-col ul a:hover { color:var(--gold); }
+.footer-bottom {
+  border-top:1px solid var(--border); padding-top:1.5rem;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+}
+.footer-copy { font-size:0.78rem; color:var(--text-muted); }
+.footer-legal { display:flex; gap:1.5rem; }
+.footer-legal a { font-size:0.78rem; color:var(--text-muted); text-decoration:none; transition:color 0.3s; }
+.footer-legal a:hover { color:var(--gold); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeInDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+.reveal { opacity:0; transform:translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── MOBILE ── */
+@media(max-width:900px) {
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  nav.open .nav-links {
+    display:flex; flex-direction:column; position:fixed;
+    top:64px; left:0; right:0;
+    background:var(--navy-mid); padding:2rem;
+    border-bottom:1px solid var(--border);
+  }
+  .about-grid, .quote-grid, .contact-grid { grid-template-columns:1fr; gap:2rem; }
+  .logistics-grid { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .form-row { grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+  .footer-grid { grid-template-columns:1fr; }
+  .hero-stats { gap:1.5rem; }
+}
+
+/* ── MODAL (Legal) ── */
+.modal-overlay {
+  display:none; position:fixed; inset:0; z-index:2000;
+  background:rgba(10,22,40,0.95); backdrop-filter:blur(10px);
+  align-items:center; justify-content:center; padding:2rem;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:var(--navy-mid); border:1px solid var(--border);
+  border-radius:2px; max-width:700px; width:100%; max-height:80vh;
+  overflow-y:auto; padding:3rem; position:relative;
+}
+.modal-close {
+  position:absolute; top:1rem; right:1rem;
+  background:none; border:none; color:var(--text-muted);
+  font-size:1.5rem; cursor:pointer; transition:color 0.3s;
+}
+.modal-close:hover { color:var(--gold); }
+.modal h2 { font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--gold); margin-bottom:1.5rem; }
+.modal p { font-size:0.85rem; color:var(--text-muted); line-height:1.8; margin-bottom:1rem; }
+.modal h3 { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--white); margin-bottom:0.5rem; margin-top:1.5rem; }
+
+/* ── WHATSAPP FLOAT ── */
+.whatsapp-float {
+  position:fixed; bottom:2rem; right:2rem; z-index:999;
+  width:54px; height:54px; background:#25d366; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.6rem; text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,0.4);
+  transition:all 0.3s;
+}
+.whatsapp-float:hover { transform:scale(1.1); box-shadow:0 6px 30px rgba(37,211,102,0.6); }
+
+/* ── CHAT WIDGET ── */
+.chat-widget {
+  position:fixed; bottom:6rem; right:2rem; z-index:998;
+  display:flex; flex-direction:column; align-items:flex-end; gap:0.5rem;
+}
+.chat-btn {
+  width:44px; height:44px; background:var(--gold); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; cursor:pointer; border:none;
+  box-shadow:0 4px 15px rgba(201,168,76,0.4);
+  transition:all 0.3s;
+}
+.chat-btn:hover { transform:scale(1.1); }
+.chat-panel {
+  display:none;
+  background:var(--navy-mid); border:1px solid var(--border);
+  border-radius:4px; width:280px; padding:1.5rem;
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+.chat-panel.open { display:block; }
+.chat-panel h4 { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--gold); margin-bottom:0.5rem; }
+.chat-panel p { font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem; }
+.chat-panel input {
+  width:100%; background:rgba(255,255,255,0.05); border:1px solid var(--border);
+  border-radius:2px; padding:0.6rem 0.8rem; color:var(--white);
+  font-size:0.82rem; outline:none; margin-bottom:0.5rem; font-family:'DM Sans',sans-serif;
+}
+.chat-panel input:focus { border-color:var(--gold); }
+.chat-send { width:100%; }
+
+/* Catalogue download button */
+.catalogue-btn {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  margin-top:1rem;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Global<span>TradeX</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#markets">Markets</a></li>
+    <li><a href="#logistics">Logistics</a></li>
+    <li><a href="#blog">Insights</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#quote" class="nav-cta">Get Quote</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌐 Global Import &amp; Export Solutions</div>
+    <h1 class="hero-title">
+      Connecting <em>Global Markets</em><br>with Quality Products
+    </h1>
+    <p class="hero-sub">
+      We bridge continents through reliable sourcing, strategic logistics, and international trade expertise — delivering excellence from origin to destination.
+    </p>
+    <div class="hero-btns">
+      <a href="#quote" class="btn-primary">📋 Request a Quote</a>
+      <a href="#about" class="btn-outline">Discover Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Countries Served</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">15K+</span>
+        <span class="stat-label">Shipments Delivered</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">200+</span>
+        <span class="stat-label">Global Partners</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">12</span>
+        <span class="stat-label">Years of Excellence</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid reveal">
+    <div class="about-img-block">
+      <img src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=800&q=80" alt="Global Trade" />
+      <div class="about-img-overlay">
+        <div class="about-img-stat">$2.4B+ <span>in Trade Volume Facilitated</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="section-header">
+        <span class="section-label">About GlobalTradeX</span>
+        <div class="gold-line"></div>
+        <h2 class="section-title">Trusted Partner in International Trade</h2>
+        <p class="section-sub">
+          Founded on the principles of transparency, reliability, and global excellence, GlobalTradeX has been at the forefront of international trade for over a decade. We connect businesses across continents with seamless import-export solutions, competitive pricing, and unwavering quality assurance.
+        </p>
+        <p class="section-sub" style="margin-top:1rem">
+          Our expertise spans agricultural commodities, textiles, raw materials, and industrial products — serving clients across Asia, Europe, the Middle East, the Americas, and Africa.
+        </p>
+      </div>
+      <div class="about-values">
+        <div class="value-card">
+          <div class="value-icon">🎯</div>
+          <div class="value-title">Our Mission</div>
+          <div class="value-desc">To simplify global trade by connecting buyers and sellers with transparent, efficient, and compliant logistics solutions.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🔭</div>
+          <div class="value-title">Our Vision</div>
+          <div class="value-desc">To become the world's most trusted import-export partner, enabling commerce without borders.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <div class="value-title">Integrity</div>
+          <div class="value-desc">Honest dealings, transparent pricing, and compliance with international trade standards at every step.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⚡</div>
+          <div class="value-title">Reliability</div>
+          <div class="value-desc">On-time delivery, real-time tracking, and dedicated account support for every shipment.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header center reveal">
+    <span class="section-label">Our Product Portfolio</span>
+    <div class="gold-line center"></div>
+    <h2 class="section-title">Products &amp; Services</h2>
+    <p class="section-sub">From agricultural goods to industrial materials, we source and supply premium quality products globally.</p>
+  </div>
+  <div class="products-grid reveal">
+    <div class="product-card">
+      <div class="product-img">🌾<div class="product-badge">Export</div></div>
+      <div class="product-body">
+        <div class="product-name">Agricultural Goods</div>
+        <div class="product-desc">Premium quality grains, spices, pulses, and oilseeds sourced from certified farms.</div>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-label">MOQ</span><span class="spec-val">5 Metric Tons</span></div>
+          <div class="spec-row"><span class="spec-label">Packaging</span><span class="spec-val">25kg / 50kg Bags</span></div>
+          <div class="spec-row"><span class="spec-label">Certification</span><span class="spec-val">FSSAI / APEDA</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🧵<div class="product-badge">Export</div></div>
+      <div class="product-body">
+        <div class="product-name">Textiles &amp; Fabrics</div>
+        <div class="product-desc">Cotton, silk, synthetic blends, and finished garments meeting international quality standards.</div>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-label">MOQ</span><span class="spec-val">500 Units / 1 Ton</span></div>
+          <div class="spec-row"><span class="spec-label">Packaging</span><span class="spec-val">Roll / Bale / Carton</span></div>
+          <div class="spec-row"><span class="spec-label">Certification</span><span class="spec-val">OEKO-TEX / ISO</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">⚙️<div class="product-badge">Import</div></div>
+      <div class="product-body">
+        <div class="product-name">Industrial Products</div>
+        <div class="product-desc">Machinery parts, tools, chemicals, and industrial equipment from global manufacturers.</div>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-label">MOQ</span><span class="spec-val">Negotiable</span></div>
+          <div class="spec-row"><span class="spec-label">Packaging</span><span class="spec-val">Pallets / Crates</span></div>
+          <div class="spec-row"><span class="spec-label">Certification</span><span class="spec-val">CE / ISO 9001</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🪨<div class="product-badge">Export</div></div>
+      <div class="product-body">
+        <div class="product-name">Raw Materials</div>
+        <div class="product-desc">Minerals, ores, chemicals, and construction materials sourced from verified suppliers.</div>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-label">MOQ</span><span class="spec-val">10 Metric Tons</span></div>
+          <div class="spec-row"><span class="spec-label">Packaging</span><span class="spec-val">Bulk / Containers</span></div>
+          <div class="spec-row"><span class="spec-label">Certification</span><span class="spec-val">DGFT Approved</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🌿<div class="product-badge">Export</div></div>
+      <div class="product-body">
+        <div class="product-name">Organic &amp; Natural Products</div>
+        <div class="product-desc">Certified organic herbs, essential oils, natural extracts, and health products.</div>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-label">MOQ</span><span class="spec-val">100 kg</span></div>
+          <div class="spec-row"><span class="spec-label">Packaging</span><span class="spec-val">Food-Grade / Airtight</span></div>
+          <div class="spec-row"><span class="spec-label">Certification</span><span class="spec-val">USDA Organic</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">📦<div class="product-badge">Both</div></div>
+      <div class="product-body">
+        <div class="product-name">Consumer Goods</div>
+        <div class="product-desc">Electronics, household items, FMCG products, and retail goods for mass distribution.</div>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-label">MOQ</span><span class="spec-val">1 FCL Container</span></div>
+          <div class="spec-row"><span class="spec-label">Packaging</span><span class="spec-val">Retail / Bulk</span></div>
+          <div class="spec-row"><span class="spec-label">Certification</span><span class="spec-val">BIS / CE Mark</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:3rem;" class="reveal">
+    <a href="#" onclick="alert('Catalogue download would be available here.')" class="btn-primary catalogue-btn">
+      📥 Download Product Catalogue (PDF)
+    </a>
+  </div>
+</section>
+
+<!-- MARKETS -->
+<section id="markets">
+  <div class="section-header center reveal">
+    <span class="section-label">Global Trade Network</span>
+    <div class="gold-line center"></div>
+    <h2 class="section-title">Import &amp; Export Markets</h2>
+    <p class="section-sub">We actively trade across 50+ countries spanning 6 continents, maintaining strong bilateral trade relationships.</p>
+  </div>
+  <div class="world-map-container reveal">
+    <svg class="world-map-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1000" height="500" fill="#0a1628"/>
+      <!-- Simplified World Map Shapes -->
+      <!-- North America -->
+      <path d="M150,80 L220,70 L260,90 L280,130 L260,180 L230,200 L200,190 L170,160 L140,130 Z" fill="#112240" stroke="#c9a84c" stroke-width="1.5" opacity="0.8"/>
+      <!-- South America -->
+      <path d="M210,220 L260,210 L280,250 L270,320 L240,360 L210,340 L195,290 Z" fill="#112240" stroke="#c9a84c" stroke-width="1.5" opacity="0.8"/>
+      <!-- Europe -->
+      <path d="M440,80 L500,70 L520,100 L510,140 L470,150 L440,130 Z" fill="#1a3358" stroke="#c9a84c" stroke-width="1.5" opacity="0.9"/>
+      <!-- Africa -->
+      <path d="M450,170 L510,160 L540,200 L545,280 L510,340 L470,340 L445,290 L440,220 Z" fill="#112240" stroke="#c9a84c" stroke-width="1.5" opacity="0.8"/>
+      <!-- Middle East -->
+      <path d="M530,140 L580,130 L600,160 L580,190 L545,185 Z" fill="#1a3358" stroke="#c9a84c" stroke-width="1.5" opacity="0.9"/>
+      <!-- Asia -->
+      <path d="M580,70 L720,60 L770,100 L750,170 L700,200 L640,180 L590,150 Z" fill="#1a3358" stroke="#c9a84c" stroke-width="1.5" opacity="0.9"/>
+      <!-- India -->
+      <path d="M620,165 L665,155 L680,220 L650,270 L620,260 L605,210 Z" fill="#c9a84c" stroke="#c9a84c" stroke-width="1" opacity="0.8"/>
+      <!-- Australia -->
+      <path d="M720,270 L800,260 L830,310 L800,360 L730,360 L700,310 Z" fill="#112240" stroke="#c9a84c" stroke-width="1.5" opacity="0.8"/>
+      <!-- Trade route lines -->
+      <line x1="220" y1="140" x2="470" y2="110" stroke="#c9a84c" stroke-width="0.8" stroke-dasharray="6,4" opacity="0.5"/>
+      <line x1="470" y1="110" x2="640" y2="140" stroke="#c9a84c" stroke-width="0.8" stroke-dasharray="6,4" opacity="0.5"/>
+      <line x1="500" y1="110" x2="565" y2="160" stroke="#c9a84c" stroke-width="0.8" stroke-dasharray="6,4" opacity="0.5"/>
+      <line x1="640" y1="140" x2="480" y2="260" stroke="#c9a84c" stroke-width="0.8" stroke-dasharray="6,4" opacity="0.5"/>
+      <line x1="640" y1="220" x2="770" y2="300" stroke="#c9a84c" stroke-width="0.8" stroke-dasharray="6,4" opacity="0.5"/>
+      <line x1="240" y1="270" x2="470" y2="260" stroke="#c9a84c" stroke-width="0.8" stroke-dasharray="6,4" opacity="0.5"/>
+      <!-- Dots for key hubs -->
+      <circle cx="220" cy="140" r="6" fill="#c9a84c" opacity="0.9"/>
+      <circle cx="470" cy="110" r="6" fill="#c9a84c" opacity="0.9"/>
+      <circle cx="640" cy="180" r="8" fill="#c9a84c"/>
+      <circle cx="565" cy="160" r="5" fill="#c9a84c" opacity="0.8"/>
+      <circle cx="490" cy="260" r="5" fill="#c9a84c" opacity="0.8"/>
+      <circle cx="760" cy="295" r="5" fill="#c9a84c" opacity="0.8"/>
+      <!-- Labels -->
+      <text x="180" y="155" fill="#c9a84c" font-size="10" font-family="DM Sans, sans-serif">USA</text>
+      <text x="455" y="100" fill="#c9a84c" font-size="10" font-family="DM Sans, sans-serif">Europe</text>
+      <text x="610" y="200" fill="#ffffff" font-size="11" font-family="DM Sans, sans-serif" font-weight="bold">India</text>
+      <text x="545" y="152" fill="#c9a84c" font-size="9" font-family="DM Sans, sans-serif">Gulf</text>
+      <text x="460" y="275" fill="#c9a84c" font-size="10" font-family="DM Sans, sans-serif">Africa</text>
+      <text x="690" y="130" fill="#c9a84c" font-size="10" font-family="DM Sans, sans-serif">Asia</text>
+      <text x="735" y="320" fill="#c9a84c" font-size="10" font-family="DM Sans, sans-serif">Australia</text>
+      <!-- Legend -->
+      <circle cx="50" cy="440" r="5" fill="#c9a84c"/>
+      <text x="60" y="444" fill="#8899aa" font-size="10" font-family="DM Sans, sans-serif">Trade Hub</text>
+      <line x1="130" y1="440" x2="160" y2="440" stroke="#c9a84c" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="165" y="444" fill="#8899aa" font-size="10" font-family="DM Sans, sans-serif">Trade Route</text>
+      <rect x="240" y="432" width="12" height="12" fill="#c9a84c" opacity="0.7"/>
+      <text x="256" y="444" fill="#8899aa" font-size="10" font-family="DM Sans, sans-serif">Active Markets</text>
+    </svg>
+  </div>
+  <div class="markets-regions reveal">
+    <div class="region-card"><div class="region-flag">🌏</div><div class="region-name">South Asia</div><div class="region-count">12 Countries</div></div>
+    <div class="region-card"><div class="region-flag">🌍</div><div class="region-name">Middle East</div><div class="region-count">8 Countries</div></div>
+    <div class="region-card"><div class="region-flag">🌍</div><div class="region-name">Africa</div><div class="region-count">15 Countries</div></div>
+    <div class="region-card"><div class="region-flag">🌎</div><div class="region-name">Europe</div><div class="region-count">10 Countries</div></div>
+    <div class="region-card"><div class="region-flag">🌎</div><div class="region-name">Americas</div><div class="region-count">6 Countries</div></div>
+    <div class="region-card"><div class="region-flag">🌏</div><div class="region-name">East Asia</div><div class="region-count">5 Countries</div></div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header center reveal">
+    <span class="section-label">Trust &amp; Compliance</span>
+    <div class="gold-line center"></div>
+    <h2 class="section-title">Certifications &amp; Compliance</h2>
+    <p class="section-sub">We maintain the highest standards of regulatory compliance and international trade certifications.</p>
+  </div>
+  <div class="cert-grid reveal">
+    <div class="cert-card"><div class="cert-icon">🏛️</div><div class="cert-name">IEC Code</div><div class="cert-desc">Import Export Code issued by DGFT — mandatory for all international trade activities.</div><div class="cert-badge">Verified</div></div>
+    <div class="cert-card"><div class="cert-icon">📋</div><div class="cert-name">GST Registration</div><div class="cert-desc">Fully compliant with Indian GST regulations for all import-export transactions.</div><div class="cert-badge">Registered</div></div>
+    <div class="cert-card"><div class="cert-icon">🥗</div><div class="cert-name">FSSAI License</div><div class="cert-desc">Food Safety and Standards Authority of India license for food product exports.</div><div class="cert-badge">Licensed</div></div>
+    <div class="cert-card"><div class="cert-icon">🏅</div><div class="cert-name">ISO 9001:2015</div><div class="cert-desc">International standard for quality management systems across all our operations.</div><div class="cert-badge">Certified</div></div>
+    <div class="cert-card"><div class="cert-icon">🌾</div><div class="cert-name">APEDA</div><div class="cert-desc">Agricultural & Processed Food Products Export Development Authority certification.</div><div class="cert-badge">Member</div></div>
+    <div class="cert-card"><div class="cert-icon">🌐</div><div class="cert-name">DGFT Approval</div><div class="cert-desc">Director General of Foreign Trade approved exporter under Foreign Trade Policy.</div><div class="cert-badge">Approved</div></div>
+  </div>
+</section>
+
+<!-- LOGISTICS -->
+<section id="logistics">
+  <div class="section-header center reveal">
+    <span class="section-label">Shipping &amp; Logistics</span>
+    <div class="gold-line center"></div>
+    <h2 class="section-title">End-to-End Logistics Solutions</h2>
+    <p class="section-sub">Comprehensive shipping solutions covering every mode of transport, customs documentation, and last-mile delivery.</p>
+  </div>
+  <div class="logistics-grid reveal">
+    <div class="logistics-card">
+      <div class="logistics-icon">🚢</div>
+      <div class="logistics-title">Sea Freight</div>
+      <div class="logistics-desc">Full Container Load (FCL) and Less than Container Load (LCL) shipments with competitive ocean freight rates. Transit times: 7–35 days depending on destination.</div>
+    </div>
+    <div class="logistics-card">
+      <div class="logistics-icon">✈️</div>
+      <div class="logistics-title">Air Freight</div>
+      <div class="logistics-desc">Express air cargo for time-sensitive and high-value shipments. Priority handling, temperature-controlled options, and door-to-door delivery in 2–7 days.</div>
+    </div>
+    <div class="logistics-card">
+      <div class="logistics-icon">🚛</div>
+      <div class="logistics-title">Land Transport</div>
+      <div class="logistics-desc">Cross-border trucking and rail freight solutions for neighboring countries and inland delivery. Ideal for bulk commodities and oversize cargo.</div>
+    </div>
+  </div>
+  <div class="logistics-features reveal">
+    <div class="logistics-feat"><div class="feat-icon">📦</div><div class="feat-text"><strong>Packaging Standards</strong>Export-grade packaging per international standards — ISPM 15 compliant wooden crates, heat-treated pallets, and custom packaging solutions.</div></div>
+    <div class="logistics-feat"><div class="feat-icon">📄</div><div class="feat-text"><strong>Customs Documentation</strong>Full documentation support: Bill of Lading, Commercial Invoice, Packing List, Certificate of Origin, Phytosanitary Certificates.</div></div>
+    <div class="logistics-feat"><div class="feat-icon">📍</div><div class="feat-text"><strong>Real-Time Tracking</strong>Live shipment tracking portal with automated status updates via email and WhatsApp at every key milestone.</div></div>
+    <div class="logistics-feat"><div class="feat-icon">⏱️</div><div class="feat-text"><strong>Delivery Timelines</strong>Committed delivery schedules with performance guarantees. Average on-time delivery rate: 97.3% over last fiscal year.</div></div>
+    <div class="logistics-feat"><div class="feat-icon">🔒</div><div class="feat-text"><strong>Cargo Insurance</strong>Comprehensive marine and air cargo insurance options covering full cargo value from origin to destination.</div></div>
+    <div class="logistics-feat"><div class="feat-icon">🌡️</div><div class="feat-text"><strong>Cold Chain Logistics</strong>Reefer container solutions for perishables, pharmaceuticals, and temperature-sensitive goods.</div></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" style="background:linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);">
+  <div class="section-header center reveal">
+    <span class="section-label">Our Strengths</span>
+    <div class="gold-line center"></div>
+    <h2 class="section-title">Why Choose GlobalTradeX?</h2>
+    <p class="section-sub">A decade of excellence, a network of trust, and a commitment to delivering beyond expectations.</p>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card"><div class="why-num">01</div><div class="why-content"><div class="why-title">Reliable Global Sourcing</div><div class="why-desc">Vetted supplier network across 30+ countries with quality pre-checks, factory audits, and sample verification before every order.</div></div></div>
+    <div class="why-card"><div class="why-num">02</div><div class="why-content"><div class="why-title">Competitive Pricing</div><div class="why-desc">Direct manufacturer relationships and bulk buying power translate into the most competitive FOB, CIF, and DDP prices in the market.</div></div></div>
+    <div class="why-card"><div class="why-num">03</div><div class="why-content"><div class="why-title">Quality Assurance</div><div class="why-desc">Third-party lab testing, pre-shipment inspection (SGS / Bureau Veritas), and 100% quality compliance before cargo is loaded.</div></div></div>
+    <div class="why-card"><div class="why-num">04</div><div class="why-content"><div class="why-title">End-to-End Logistics</div><div class="why-desc">From factory pickup to your warehouse door — we handle freight, customs, insurance, and documentation with zero hassle.</div></div></div>
+    <div class="why-card"><div class="why-num">05</div><div class="why-content"><div class="why-title">Timely Delivery</div><div class="why-desc">97%+ on-time delivery rate backed by multi-carrier relationships and proactive shipment monitoring 24/7.</div></div></div>
+    <div class="why-card"><div class="why-num">06</div><div class="why-content"><div class="why-title">Dedicated Support</div><div class="why-desc">A named account manager for every client, reachable via phone, email, and WhatsApp for instant updates and query resolution.</div></div></div>
+  </div>
+</section>
+
+<!-- QUOTE FORM -->
+<section id="quote">
+  <div class="quote-grid">
+    <div class="quote-info reveal">
+      <span class="section-label">Get in Touch</span>
+      <div class="gold-line"></div>
+      <h2 class="section-title">Request a Quote</h2>
+      <p>Fill out the form with your requirements and our trade experts will respond within 24 business hours with a detailed quotation.</p>
+      <div class="contact-detail"><div class="icon">📧</div><span>trade@globaltradex.com</span></div>
+      <div class="contact-detail"><div class="icon">📞</div><span>+91 98765 43210</span></div>
+      <div class="contact-detail"><div class="icon">💬</div><span>WhatsApp: +91 98765 43210</span></div>
+      <div class="contact-detail"><div class="icon">⏰</div><span>Mon–Sat: 9:00 AM – 7:00 PM IST</span></div>
+      <a href="#" onclick="alert('Catalogue PDF download')" class="btn-outline catalogue-btn" style="margin-top:2rem; display:inline-flex; align-items:center; gap:0.5rem;">
+        📥 Download Product Catalogue
+      </a>
+    </div>
+    <div class="quote-form reveal">
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--gold); margin-bottom:1.5rem;">Product Enquiry Form</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name"/></div>
+        <div class="form-group"><label>Company Name</label><input type="text" placeholder="Your company"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Email Address *</label><input type="email" placeholder="your@email.com"/></div>
+        <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+1 234 567 8900"/></div>
+      </div>
+      <div class="form-group"><label>Product Name *</label><input type="text" placeholder="e.g. Basmati Rice, Cotton Yarn, Iron Ore..."/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Quantity Required</label><input type="text" placeholder="e.g. 10 MT, 500 pcs"/></div>
+        <div class="form-group"><label>Destination Country *</label>
+          <select>
+            <option value="">Select country...</option>
+            <option>United States</option><option>United Kingdom</option><option>Germany</option>
+            <option>UAE</option><option>Saudi Arabia</option><option>Australia</option>
+            <option>Canada</option><option>Singapore</option><option>South Africa</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Incoterm Preference</label>
+        <select>
+          <option value="">Select Incoterm...</option>
+          <option>FOB – Free on Board</option><option>CIF – Cost Insurance Freight</option>
+          <option>DDP – Delivered Duty Paid</option><option>EXW – Ex Works</option><option>Not Sure</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Additional Message</label><textarea placeholder="Describe your requirements, packaging preferences, certifications needed, etc."></textarea></div>
+      <button class="btn-primary form-submit" onclick="submitQuote()">📋 Submit Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-header center reveal">
+    <span class="section-label">Market Insights</span>
+    <div class="gold-line center"></div>
+    <h2 class="section-title">Blog &amp; Trade Insights</h2>
+    <p class="section-sub">Stay informed with expert analysis on global trade trends, export opportunities, and industry updates.</p>
+  </div>
+  <div class="blog-grid reveal">
+    <div class="blog-card">
+      <div class="blog-img">🌾<div class="blog-cat">Agriculture</div></div>
+      <div class="blog-body">
+        <div class="blog-date">March 5, 2025</div>
+        <div class="blog-title">India's Spice Export Boom: Opportunities for Global Buyers in 2025</div>
+        <div class="blog-excerpt">India remains the world's largest spice producer. We analyze key export trends, quality standards, and how to source premium Indian spices competitively.</div>
+        <a href="#" class="blog-link">Read Article →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img">🚢<div class="blog-cat">Logistics</div></div>
+      <div class="blog-body">
+        <div class="blog-date">February 18, 2025</div>
+        <div class="blog-title">Navigating Red Sea Disruptions: Alternative Trade Routes in 2025</div>
+        <div class="blog-excerpt">Ongoing disruptions in the Red Sea corridor are reshaping global shipping routes. Here's what importers and exporters need to plan for.</div>
+        <a href="#" class="blog-link">Read Article →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img">📊<div class="blog-cat">Trade Policy</div></div>
+      <div class="blog-body">
+        <div class="blog-date">January 30, 2025</div>
+        <div class="blog-title">New Foreign Trade Policy 2024–29: What Exporters Must Know</div>
+        <div class="blog-excerpt">India's revised FTP introduces key incentives for MSME exporters. We break down the SEIS, RoDTEP, and advance authorization schemes.</div>
+        <a href="#" class="blog-link">Read Article →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header center reveal">
+    <span class="section-label">Client Stories</span>
+    <div class="gold-line center"></div>
+    <h2 class="section-title">What Our Partners Say</h2>
+    <p class="section-sub">Trusted by importers, exporters, and distributors across 50+ countries.</p>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <div class="testi-text">GlobalTradeX transformed our supply chain. Their ability to source premium basmati rice at competitive prices, with flawless documentation, has made them our sole sourcing partner for three consecutive years.</div>
+      <div class="testi-author">
+        <div class="testi-avatar">AK</div>
+        <div><div class="testi-name">Ahmed Al-Khalidi</div><div class="testi-role">CEO, Gulf Food Distributors — UAE</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <div class="testi-text">As a European textile importer, finding a reliable Indian partner was challenging — until we found GlobalTradeX. On-time delivery, quality pre-checks, and a dedicated account manager made all the difference.</div>
+      <div class="testi-author">
+        <div class="testi-avatar">MS</div>
+        <div><div class="testi-name">Maria Schreiber</div><div class="testi-role">Procurement Head, EuroThread GmbH — Germany</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <div class="testi-text">Their logistics team handled a complex multi-country shipment across three continents without a single delay. The real-time tracking and WhatsApp updates kept us informed at every step. Highly recommended.</div>
+      <div class="testi-author">
+        <div class="testi-avatar">JO</div>
+        <div><div class="testi-name">James Okoye</div><div class="testi-role">MD, Lagos Trade Hub — Nigeria</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header center reveal">
+    <span class="section-label">Reach Us</span>
+    <div class="gold-line center"></div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">We'd love to hear from you. Reach us through any channel below.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p style="color:var(--text-muted); line-height:1.8; font-size:0.9rem; margin-bottom:1.5rem;">
+        Our trade consultants are available Monday to Saturday, 9AM–7PM IST. For urgent inquiries, reach us directly on WhatsApp.
+      </p>
+      <div class="contact-info-items">
+        <div class="contact-item"><div class="contact-item-icon">📧</div><div><div class="contact-item-label">Email</div><div class="contact-item-val">trade@globaltradex.com</div></div></div>
+        <div class="contact-item"><div class="contact-item-icon">📞</div><div><div class="contact-item-label">Phone</div><div class="contact-item-val">+91 98765 43210</div></div></div>
+        <div class="contact-item"><div class="contact-item-icon">💬</div><div><div class="contact-item-label">WhatsApp</div><div class="contact-item-val">+91 98765 43210</div></div></div>
+        <div class="contact-item"><div class="contact-item-icon">📍</div><div><div class="contact-item-label">Office Address</div><div class="contact-item-val">Trade Tower, 14th Floor, Nariman Point, Mumbai — 400021, India</div></div></div>
+      </div>
+      <div class="map-placeholder">
+        <div style="font-size:2.5rem; position:relative; z-index:1;">📍</div>
+        <p style="position:relative; z-index:1;">Nariman Point, Mumbai, India</p>
+        <p style="position:relative; z-index:1; font-size:0.72rem;">[Interactive map would embed here]</p>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--gold); margin-bottom:1.5rem;">Send a Message</h3>
+      <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name"/></div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"/></div>
+      <div class="form-group"><label>Subject</label><input type="text" placeholder="How can we help?"/></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your trade requirements..."></textarea></div>
+      <button class="btn-primary form-submit" onclick="submitContact()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">GlobalTradeX</div>
+      <p class="footer-tagline">Connecting global markets with reliable sourcing, world-class logistics, and a commitment to quality across every shipment we handle.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">𝕏</a>
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#markets">Markets</a></li>
+        <li><a href="#logistics">Logistics</a></li>
+        <li><a href="#quote">Get a Quote</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Agricultural Goods</a></li>
+        <li><a href="#">Textiles & Fabrics</a></li>
+        <li><a href="#">Industrial Products</a></li>
+        <li><a href="#">Raw Materials</a></li>
+        <li><a href="#">Organic Products</a></li>
+        <li><a href="#">Consumer Goods</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#" onclick="openModal('privacy')">Privacy Policy</a></li>
+        <li><a href="#" onclick="openModal('terms')">Terms & Conditions</a></li>
+        <li><a href="#" onclick="openModal('refund')">Refund Policy</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 GlobalTradeX International Pvt. Ltd. All rights reserved. | IEC: XXXXXXXXX | GST: XXXXXXXXXXXX</div>
+    <div class="footer-legal">
+      <a href="#" onclick="openModal('privacy')">Privacy</a>
+      <a href="#" onclick="openModal('terms')">Terms</a>
+      <a href="#" onclick="openModal('refund')">Refund</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919876543210" class="whatsapp-float" title="Chat on WhatsApp">💬</a>
+
+<!-- LIVE CHAT WIDGET -->
+<div class="chat-widget">
+  <div class="chat-panel" id="chatPanel">
+    <h4>💬 Live Chat Support</h4>
+    <p>Hi! Ask us anything about our products or services.</p>
+    <input type="text" placeholder="Type your message..." id="chatInput"/>
+    <button class="btn-primary chat-send" onclick="sendChat()">Send →</button>
+  </div>
+  <button class="chat-btn" onclick="toggleChat()" title="Live Chat">💬</button>
+</div>
+
+<!-- LEGAL MODALS -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// Nav toggle
+function toggleNav() {
+  document.getElementById('navbar').classList.toggle('open');
+}
+// Close nav on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navbar').classList.remove('open'));
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// Chat
+function toggleChat() {
+  document.getElementById('chatPanel').classList.toggle('open');
+}
+function sendChat() {
+  const v = document.getElementById('chatInput').value.trim();
+  if(v) { alert(`Your message "${v}" has been sent! Our team will respond shortly.`); document.getElementById('chatInput').value=''; }
+}
+
+// Forms
+function submitQuote() { alert('Thank you! Your quotation request has been submitted. Our trade team will contact you within 24 hours.'); }
+function submitContact() { alert('Message sent! We\'ll get back to you shortly.'); }
+
+// Modals
+const legalContent = {
+  privacy: `<h2>Privacy Policy</h2>
+    <p>Last updated: January 1, 2025</p>
+    <h3>1. Information We Collect</h3>
+    <p>We collect information you provide directly, including name, email, phone number, company details, and trade requirements when you fill out our forms or contact us.</p>
+    <h3>2. How We Use Your Information</h3>
+    <p>Your information is used solely to respond to your trade enquiries, provide quotations, process orders, and communicate relevant product and trade updates. We do not sell your data to third parties.</p>
+    <h3>3. Data Security</h3>
+    <p>We implement industry-standard security measures to protect your personal information from unauthorized access, disclosure, or misuse.</p>
+    <h3>4. Contact</h3>
+    <p>For privacy concerns, contact us at privacy@globaltradex.com</p>`,
+  terms: `<h2>Terms & Conditions</h2>
+    <p>Last updated: January 1, 2025</p>
+    <h3>1. Acceptance of Terms</h3>
+    <p>By accessing our website and services, you agree to be bound by these Terms and Conditions and all applicable laws and regulations.</p>
+    <h3>2. Trade Transactions</h3>
+    <p>All trade transactions are governed by the agreed Incoterms, purchase orders, and pro-forma invoices. International trade regulations of both origin and destination countries apply.</p>
+    <h3>3. Quality & Inspection</h3>
+    <p>All goods are subject to pre-shipment inspection. Quality disputes must be raised within 7 days of delivery with supporting documentation.</p>
+    <h3>4. Governing Law</h3>
+    <p>These terms are governed by the laws of India. Disputes shall be subject to the jurisdiction of Mumbai courts.</p>`,
+  refund: `<h2>Refund Policy</h2>
+    <p>Last updated: January 1, 2025</p>
+    <h3>1. Advance Payments</h3>
+    <p>Advance payments are refundable only if GlobalTradeX is unable to fulfill the confirmed order due to circumstances within our control.</p>
+    <h3>2. Quality Claims</h3>
+    <p>Quality-related refund claims must be submitted within 7 days of delivery with third-party inspection reports from an approved agency (SGS, Bureau Veritas, etc.).</p>
+    <h3>3. Logistics Charges</h3>
+    <p>Shipping, customs, and logistics charges are non-refundable once a shipment has been dispatched.</p>
+    <h3>4. Resolution Process</h3>
+    <p>All refund requests are reviewed within 15 business days. Approved refunds are processed within 30 days via the original payment method.</p>`
+};
+function openModal(type) {
+  document.getElementById('modal-content').innerHTML = legalContent[type];
+  document.getElementById('modal').classList.add('open');
+  return false;
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+document.getElementById('modal').addEventListener('click', function(e) {
+  if(e.target === this) closeModal();
+});
+</script>
+</body>
+</html>
